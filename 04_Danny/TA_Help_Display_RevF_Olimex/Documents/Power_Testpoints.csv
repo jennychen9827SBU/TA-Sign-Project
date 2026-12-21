@@ -1,0 +1,4 @@
+Reference,Net,Expected,Use,X mm,Y mm
+TP1,RAW_5V,Adapter regulated 5V,Before input fuse,28.25,18
+TP2,5V_BUS,Regulated 5V less F1 and Q1 drops,Protected distribution rail,69,6
+TP3,GND,0V,Common ground probe return,6.5,41

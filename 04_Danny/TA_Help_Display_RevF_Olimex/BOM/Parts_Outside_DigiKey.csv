@@ -1,0 +1,8 @@
+Item,Qty / station,Qty / 20,Source,Part / detail,Link,Notes
+LED matrix display,2,40,Waveshare,RGB-Matrix-P2.5-64x32 standard,https://www.waveshare.com/rgb-matrix-p2.5-64x32.htm,"IN -> OUT daisy chain, 5V separately fused; verify physical stock and matching scan variant"
+HUB75 16-pin IDC ribbon (usually supplied with panels),2,40,Waveshare or 3M,16-position IDC ribbon,https://www.digikey.com/en/products/detail/3m/M3CCK-1606R/232924,Only order if included panel ribbons are too short or absent; verify keying
+Matrix power cable/harness,2,40,Match Waveshare panel,panel-specific 5V cable,https://www.waveshare.com/rgb-matrix-p2.5-64x32.htm,"Verify connector polarity, wire gauge and fused branch"
+M3 insulating stand-offs and mounting hardware,8,160,Mechanical,M3 nylon standoff+bolt,,4 per PCB; size using actual chassis depth
+Enclosure+monitor mounting assembly,1,20,Custom,20-inch chassis and adjustable mount,,Draft design only; not included with PCB order
+Front status diffuser,1,20,Custom,frosted translucent diffuser,,Use WHITE/neutral diffuser for green and red
+"Power output cabling, strain relief, crimp ferrules",1,20,TBD,suitable 5V load rated wiring,,Determine lengths and gauges after power test

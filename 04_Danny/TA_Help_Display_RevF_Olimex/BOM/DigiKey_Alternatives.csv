@@ -1,0 +1,3 @@
+References / use,Quantity per station,Description,Manufacturer,MPN,DigiKey Part Number,Product page,Notes
+OUT OF STOCK - not selected (Dec 19 2026),1,"Official ESP32-S3 DevKitC-1 8MB flash, 8MB PSRAM",Espressif,ESP32-S3-DEVKITC-1-N8R8,1965-ESP32-S3-DEVKITC-1-N8R8-ND,https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894,DigiKey indexed 0 in stock on Dec 19 2026. Replaced with Olimex listed in Complete BOM.
+Optional spare ribbons,2,16-way IDC ribbon 6in,3M,M3CCK-1606R,M3CCK-1606R-ND,https://www.digikey.com/en/products/detail/3m/M3CCK-1606R/232924,"Only if supplied panel ribbons are insufficient. Confirm connector gender, key, pinout, reach."

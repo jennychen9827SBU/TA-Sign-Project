@@ -1,0 +1,10 @@
+References / use,Quantity per station,Description,Manufacturer,MPN,DigiKey Part Number,Product page,Notes,Qty for 20 stations
+JP1 shunt,1,2.54mm jumper shunt,3M,969102-0000-DA,3M9580-ND,https://www.digikey.com/en/products/detail/3m/969102-0000-DA/2071621,Install external mode; remove for USB.,20
+J4 J6 J7 mates,3,2-position XH housing,JST,XHP-2,455-2266-ND,https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-2/555485,,60
+J5 mate,1,3-position XH housing,JST,XHP-3,455-2219-ND,https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-3/1651017,,20
+Harness contacts,9,22AWG precrimped double ended 254mm,JST,ASXHSXH22K254,455-4223-ND,https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K254/9961919,Use one contact per wire; terminate far end safely; lengths verify.,180
+Status lamp,1,8 RGB NeoPixel stick,Adafruit,1426,1528-1354-ND,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1426/5395892,,20
+Green button,1,16mm normally open momentary green,Adafruit,1504,1528-1504-ND,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1504/26744520,Check stock and mechanical depth.,20
+Red button,1,16mm normally open momentary red,Adafruit,1503,1528-1503-ND,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1503/26744497,Check stock and mechanical depth.,20
+Station DC adapter,1,5V 9A 45W regulated external desktop adapter,TT Electronics,PEAMD72-10-B2,3989-PEAMD72-10-B2-ND,https://www.digikey.com/en/products/detail/tt-electronics-power-partners-inc/PEAMD72-10-B2/15838814,Prototype candidate. 5.5 x 2.5 x 10mm center positive. Load regulation +/-6%; derate above 40C. Verify output at load and actual connector mating/temperature.,20
+Station AC cord,1,NEMA 5-15P to IEC C13 6ft 10A black cord,Qualtek,512002-01,189-512002-01-ND,https://www.digikey.com/en/products/detail/qualtek/512002-01/19200640,Use approved grounded cord for adapter C14; verify length and local lab requirements.,20

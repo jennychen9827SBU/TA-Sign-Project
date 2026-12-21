@@ -1,0 +1,1 @@
+Existing Rev B board images and schematic PDF in Documents are historical visuals, not verified Rev E fabrication documents. Use Controller_RevE KiCad source and regenerate exports.

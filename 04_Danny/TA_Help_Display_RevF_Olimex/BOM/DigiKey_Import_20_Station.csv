@@ -1,0 +1,35 @@
+DigiKey Part Number,Quantity,Customer Reference
+1188-ESP32-S3-DEVKIT-LIPO-ND,20,Controller plug-in U0: Olimex ESP32-S3-DEVKIT-LIPO
+296-1117-1-ND,40,Controller Rev B U1 U2
+2N7002LT1GOSCT-ND,20,Controller Rev B Q1
+311-33.0CRCT-ND,260,Controller Rev B R1-R13
+311-330CRCT-ND,20,Controller Rev B R14
+311-10.0KCRCT-ND,360,Controller Rev B R20-R35 R41 R43
+311-100CRCT-ND,40,Controller Rev B R36 / PDB R1
+311-100KCRCT-ND,20,Controller Rev B R37
+311-1.00KCRCT-ND,40,Controller Rev B R40 R42
+311-1140-1-ND,80,Controller Rev B C1 C2 C5 C6
+490-6473-1-ND,20,Controller Rev B C4
+P124219-ND,20,Controller Rev B C3
+F4240CT-ND,20,Controller Rev B F1
+612-SSW-122-01-T-S-ND,40,Controller Rev B J1 J2
+732-2095-ND,20,Controller Rev B J3
+455-B2B-XH-A-ND,60,Controller Rev B J4 J6 J7
+455-2248-ND,20,Controller Rev B J5
+732-5315-ND,20,Controller Rev B JP1
+1939-1087-ND,20,PDB J1
+277-1263-ND,60,PDB J2-J4
+36-3568-ND,80,PDB F1-F4 holders
+F4264-ND,20,PDB F1 insert
+F4262-ND,40,"PDB F2,F3 inserts"
+F4281-ND,20,PDB F4 insert
+31-DMPH3010LK3-13CT-ND,20,PDB Q1
+3M9580-ND,20,JP1 shunt
+455-2266-ND,60,J4 J6 J7 mates
+455-2219-ND,20,J5 mate
+455-4223-ND,180,Harness contacts
+1528-1354-ND,20,Status lamp
+1528-1504-ND,20,Green button
+1528-1503-ND,20,Red button
+3989-PEAMD72-10-B2-ND,20,Station DC adapter
+189-512002-01-ND,20,Station AC cord

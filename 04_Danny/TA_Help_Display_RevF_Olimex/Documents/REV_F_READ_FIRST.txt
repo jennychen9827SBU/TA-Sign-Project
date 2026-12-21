@@ -1,0 +1,1 @@
+Rev F is a module substitution: Olimex S3-LIPO N8R8, 8MB flash + 8MB PSRAM. Pin-compatible headers. Updated BOM. Power Rev D unchanged. Refilling zones, KiCad ERC/DRC, connector fit, and first-station validation are still required. Prior controller reports and illustrations are HISTORICAL ONLY.

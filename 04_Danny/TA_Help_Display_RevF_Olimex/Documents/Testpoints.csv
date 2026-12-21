@@ -1,0 +1,10 @@
+Reference,Net,Expected,Use,Top X mm,Top Y mm
+TP1,5V_IN,5 V,Before F1,54.25,61.5
+TP2,5V,5 V,After F1,66.25,67.5
+TP3,GND,0 V,Power probe return,55.5,71
+TP4,3V3,3.3 V,DevKit rail,5.5,13.04
+TP5,CLK_OUT,0–5 V pulses,HUB75 clock,99.5,30.645
+TP6,LAT_OUT,0–5 V pulses,HUB75 latch,96,26.71
+TP7,OE_OUT,5 V during blanking,HUB75 active-low output enable,99.7467,38.5933
+TP8,BUF_ENABLE,0 V reset; 3.3 V enabled,ESP32 GPIO14 driver enable,66.8363,44.5
+TP9,GND,0 V,Local HUB75 probe return,114.3,35.78
