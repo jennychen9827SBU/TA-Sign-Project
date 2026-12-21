@@ -1,0 +1,9 @@
+Item,Quantity,Total allowance USD,Actual delivered USD,Review
+EV35L43A,1,10.61,,Confirm available lab stock
+E18-MS1-PCB,3,14.85,,Verify firmware and role support before order
+Mosfetti 5757,1,9.95,,Check input level and load
+Carriers and USB-UART and regulators,1,24.00,,Include radio adapters
+Momentary buttons and indicators and resistors,1,8.00,,Two buttons and two indicator housings
+Wiring headers and prototyping board,1,12.00,,Check stock
+Shipping tax and reserve,1,20.59,,Avoid counting shipping twice
+Total cap,,100.00,,Include all charges

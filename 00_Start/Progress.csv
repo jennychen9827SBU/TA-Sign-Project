@@ -1,0 +1,10 @@
+Date,Step,Tester,Expected,Observed,Pass or retry,Next action
+2026-12-22,1,Student,One timer survives a second press,,,
+2026-12-23,2,Student,Copy shows station 12 and original shows 07,,,
+2026-12-30,3,Instructor,07 and 12 keep separate timers,,,
+2027-01-04,4,Both,Review approved and delivered total at most USD 100,,,
+2027-01-08,5,Student,One clean event per physical press,,,
+2027-01-15,6,Both,Three distinct indicator states,,,
+2027-01-22,7,Both,Radio link and relay separately demonstrated,,,
+2027-01-27,8,Student,One press reaches PC and returns acknowledgement,,,
+2027-01-29,9,Both,20 cycles and three-hour trial reviewed,,,

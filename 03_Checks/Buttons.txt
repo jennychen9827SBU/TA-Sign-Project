@@ -1,0 +1,1 @@
+PASS: debounce, latching, simultaneous presses, timer rollover

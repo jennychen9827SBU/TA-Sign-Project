@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First button | ESE 123</title>
+<style>
+body{background:#edf3f4;color:#163146;font:18px/1.55 system-ui;margin:6vh auto;padding:16px;max-width:580px}
+main{background:white;border-radius:18px;padding:7%;border-top:8px solid #087951}
+h1{margin:.25em 0}small{font-weight:700;letter-spacing:.1em}output{display:block;font:600 56px monospace}
+button{font:inherit;border:1px solid #b9c6ce;padding:12px 24px;border-radius:10px;background:white;color:inherit;cursor:pointer}
+#help{background:#ad1e39;color:white;font-weight:bold}#state{font-weight:bold;color:#087951}
+</style>
+<main><small>ESE 123 &nbsp; / &nbsp; LOCAL PRACTICE</small>
+<h1>Station <span id="station"></span></h1>
+<div id="state" role="status">Ready</div>
+<output id="timer" aria-live="off">00:00</output>
+<p><button id="help">HELP</button> <button id="clear">Clear</button></p>
+<p>Press HELP once. Wait five seconds and press it again. The timer should keep counting from your first press.</p>
+<a href="../02_Queue/Queue-Demo.html">Next exercise: open the 16-station demo</a>
+</main>
+<script>
+// Exercise 2: change only the two digits inside these quotes.
+const stationNumber = "07";
+const get = id => document.getElementById(id);
+get("station").textContent = stationNumber;
+let started = null;
+function tick() {
+  const seconds = started === null ? 0 : Math.floor((performance.now() - started) / 1000);
+  get("timer").textContent = [Math.floor(seconds / 60), seconds % 60]
+    .map(n => String(n).padStart(2, "0")).join(":");
+}
+function change(waiting) {
+  if (waiting && started !== null) return;
+  started = waiting ? performance.now() : null;
+  get("state").textContent = waiting ? "Waiting for a TA" : "Ready";
+  get("state").style.color = document.querySelector("main").style.borderTopColor =
+    waiting ? "#ad1e39" : "#087951";
+  tick();
+}
+get("help").onclick = () => change(true);
+get("clear").onclick = () => change(false);
+setInterval(tick, 200);
+</script></html>

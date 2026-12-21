@@ -1,0 +1,38 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ESE 123 • Help queue</title><style>
+body{background:#f4f6f7;color:#142d41;font:16px system-ui;margin:4% auto;max-width:1000px;padding:0 16px}h1{font-size:32px;margin:.3em 0}p{line-height:1.5}button,select{padding:9px 12px;border:1px solid #bbc6cc;background:white;border-radius:6px;color:inherit;font:inherit;cursor:pointer;margin:3px}button:hover{background:#dfe9ee}button:disabled{opacity:.45;cursor:default}#stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}#stations button{border-top:5px solid #168454}#stations .wait{border-color:#bd243c;background:#fff0f1}#stations .busy{border-color:#1672ba;background:#e8f5ff}article{background:white;padding:12px;margin:6px 0;border-radius:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}strong{margin-right:auto}small{color:#586979}b{color:#a5182f}time{font-variant-numeric:tabular-nums}h2{font-size:19px;margin-bottom:6px}</style>
+<small>ESE 123 &nbsp; / &nbsp; SINGLE-PC SIMULATION &nbsp; / &nbsp; NO HARDWARE CONNECTED</small>
+<h1>TA help queue</h1>
+<p>Choose a station to request help for a pair. Select Start when you arrive. Add five minutes to see how a long visit affects the queue.</p>
+<label>Act as <select id=ta><option>TA 1</option><option>TA 2</option><option>TA 3</option></select></label>
+<button onclick="advance()">+5 min</button><button onclick="resetLab()">New lab</button> <time id=clock></time>
+<div id=stations></div>
+<h2>Waiting · oldest first</h2><section id=q></section>
+<h2>With a TA</h2><section id=active></section>
+<h2>Session record</h2><p id=metrics></p><details><summary>Visit history</summary><div id=history></div></details>
+<script>
+const el=id=>document.getElementById(id),fresh=()=>({zero:Date.now(),offset:0,tickets:[]})
+let s=fresh();try{s=JSON.parse(localStorage.getItem('ese123demo1'))||s}catch{}
+const now=()=>Date.now()+s.offset, open=()=>s.tickets.filter(t=>!t.end),fmt=n=>[Math.floor(n/60000),Math.floor(n/1000)%60].map(x=>String(x).padStart(2,'0')).join(':'),station=n=>'Station '+String(n).padStart(2,'0')
+function save(){try{localStorage.setItem('ese123demo1',JSON.stringify(s))}catch{}render()}
+function request(n){if(!open().some(t=>t.n===n))s.tickets.push({n,at:now()});save()}
+function act(n,a){let t=open().find(t=>t.n===n),ta=el('ta').value;if(!t)return
+if(a==='start'&&!t.start&&!open().some(u=>u.ta===ta)){t.ta=ta;t.start=now()}
+else if(a==='cancel'&&!t.start){t.end=now();t.cancel=true}
+else if(t.ta===ta&&t.start&&(a==='done'||a==='again')){t.end=now();if(a==='again')request(n)}
+save()}
+function advance(){s.offset+=300000;save()}
+function resetLab(){if(confirm('Clear this simulated session?')){s=fresh();save()}}
+function render(){
+let w=open().filter(t=>!t.start),b=open().filter(t=>t.start),ta=el('ta').value,T=now()
+el('clock').textContent='Lab time '+fmt(T-s.zero)+(T-s.zero>=10200000?' · Check all open tickets':'')
+function list(id,html){if(el(id).dataset.last!==html){el(id).innerHTML=html;el(id).dataset.last=html}}
+list('stations',Array.from({length:16},(_,i)=>{let n=i+1,t=open().find(t=>t.n===n);return '<button class="'+(!t?'':t.start?'busy':'wait')+'" onclick="request('+n+')">'+station(n)+'<br>'+(!t?'Ready':t.start?t.ta:'Wait #'+(1+w.indexOf(t)))+'</button>'}).join(''))
+let btn=(t,a,l,lock)=>'<button '+(lock?'disabled':'')+' onclick="act('+t.n+',\''+a+'\')">'+l+'</button>'
+list('q',w.map((t,i)=>'<article><strong>#'+(i+1)+' · '+station(t.n)+'</strong><time data-at="'+t.at+'"></time>'+btn(t,'start','Start',i>0||b.some(u=>u.ta===ta))+btn(t,'cancel','Cancel request')+'</article>').join('')||'No pending requests')
+list('active',b.map(t=>'<article><strong>'+station(t.n)+' · '+t.ta+'</strong>Waited '+fmt(t.start-t.at)+' · Visit <time data-at="'+t.start+'"></time>'+(w.length&&T-t.start>=300000?'<b>Check in with the queue</b>':'')+btn(t,'done','Finish',t.ta!==ta)+btn(t,'again','Finish & requeue',t.ta!==ta)+'</article>').join('')||'No active visits')
+document.querySelectorAll('[data-at]').forEach(e=>e.textContent=fmt(T-e.dataset.at))
+let done=s.tickets.filter(t=>t.end&&!t.cancel),waits=done.map(t=>t.start-t.at).sort((a,b)=>a-b),m=waits.length
+el('metrics').textContent=m+' finished · '+s.tickets.filter(t=>t.cancel).length+' canceled · '+w.length+' still waiting · Longest current wait '+(w.length?fmt(T-w[0].at):'—')+' · Median wait for completed visits '+(m?fmt((waits[Math.floor(m/2)]+waits[Math.floor((m-1)/2)])/2):'—')
+list('history',s.tickets.filter(t=>t.end).map(t=>'<p>'+station(t.n)+' · '+(t.cancel?'Canceled after '+fmt(t.end-t.at):t.ta+' · Wait '+fmt(t.start-t.at)+' · Visit '+fmt(t.end-t.start))+'</p>').join(''))}
+el('ta').onchange=render;render();setInterval(render,500)
+</script></html>

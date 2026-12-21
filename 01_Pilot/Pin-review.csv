@@ -1,0 +1,11 @@
+Function,Board pin,Other endpoint,Voltage,Current limit,Reference,Reviewed by,Result
+HELP,,,,,,,Pending
+CLEAR,,,,,,,Pending
+GREEN,,,,,,,Pending
+RED,,,,,,,Pending
+BLUE,,,,,,,Pending
+UART TX,,,,,,,Pending
+UART RX,,,,,,,Pending
+Radio supply,,,,,,,Pending
+LED supply,,,,,,,Pending
+Ground reference,,,,,,,Pending
