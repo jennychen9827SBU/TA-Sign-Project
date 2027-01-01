@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab check-in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#101c1c,#eef5f4);--dim:light-dark(#4d5c5c,#a7b8b6);--line:light-dark(#d5dddc,#2c3938);--soft:light-dark(#f1f5f4,#182221);
+--blue:light-dark(#0b4fe0,#7fa8ff);--onblue:light-dark(#fff,#0a1430);--hot:light-dark(#ffd9cc,#4a2013);--sun:light-dark(#ffefad,#3d3411);--cool:light-dark(#dce7ff,#1b2a4d)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}li{list-style:none}h1{font-size:34px;line-height:1.08;font-weight:800}h2{font-size:20px;line-height:1.2;font-weight:800}
+small,.dim{color:var(--dim);font-size:14px}
+button,input,select{font:inherit;color:inherit;border-radius:10px;min-height:44px}
+button{cursor:pointer;border:2px solid var(--line);background:var(--bg);font-weight:600;padding:8px 16px}
+button.go{background:var(--blue);border-color:var(--blue);color:var(--onblue)}button.ask{background:#c4320a;border-color:#c4320a;color:#fff}
+button.huge{width:100%;min-height:92px;font-size:28px;font-weight:800;border-radius:20px}
+button:disabled{opacity:.55}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select{width:100%;border:2px solid var(--line);background:var(--bg);padding:9px 12px}label{display:block;font-weight:600}label input,label select{margin-top:4px;font-weight:400}
+#err{position:fixed;inset:auto 12px 12px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;z-index:9}#err:empty{display:none}
+.num{font-size:clamp(30px,5vw,48px);font-weight:800;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.box{padding:16px;border-radius:14px;background:var(--soft);display:grid;gap:8px}.hot{background:var(--hot)}.sun{background:var(--sun)}.cool{background:var(--cool)}
+.phone{max-width:480px;margin:auto;padding:20px 16px 40px;display:grid;gap:16px}.code{background:#fff;padding:8px;border-radius:14px;justify-self:center;width:min(100%,300px)}.code svg{display:block;width:100%;height:auto}
+.place{font-size:84px;font-weight:800;line-height:1}
+.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}
+.seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.seats button{min-height:64px;font-size:22px}
+.steps button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;width:100%;text-align:start;align-items:center;border-width:0 0 1px;border-radius:0;padding:12px 2px;background:none}
+.tick{width:30px;height:30px;border:2px solid var(--dim);border-radius:8px;display:grid;place-items:center}.on .tick{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.three .num{font-size:32px}
+.hbar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+header{background:var(--blue);color:var(--onblue);padding:16px clamp(16px,3vw,36px)}header small{color:inherit}header button{background:transparent;border-color:currentColor}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}.stats div{padding:14px clamp(10px,3vw,36px)}
+.board{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.board>section{padding:22px clamp(16px,3vw,36px);display:grid;gap:14px;align-content:start}.side{background:var(--soft)}
+.list{display:grid;gap:12px}.card{padding:14px 16px;border-radius:14px;display:grid;gap:6px 14px;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.card .t{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.line button,.card button{white-space:nowrap;flex:none}.line{padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line)}
+.class{padding:22px clamp(16px,3vw,36px) 40px}.class li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 7em 6.5em;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.door{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:20px;padding:28px 20px;text-align:center}.door>*{width:min(100%,620px)}.door>.code{width:min(100%,38vh,320px)}.door h1{font-size:clamp(38px,7vw,64px)}.door .huge{min-height:130px;font-size:34px}.door form{display:grid;gap:14px;text-align:start}
+video{width:100%;max-height:52vh;border-radius:20px;background:#101c1c;object-fit:cover}
+.tv{min-height:100vh;background:#0b4fe0;color:#fff;display:grid;grid-template-rows:auto 1fr auto}.tv small,.tv .dim{color:#dce7ff}.tv .top{padding:3vh 3vw 2vh}.tv h1{font-size:clamp(28px,4vw,64px)}.tv .mid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:#fff;color:#101c1c}
+.tv .mid>div{padding:3vh 3vw}.tv .big{font-size:clamp(56px,11vw,180px);font-weight:800;line-height:.9}.tv .names{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:2vh;font-size:clamp(16px,1.7vw,28px);font-weight:600}.names li{background:#dce7ff;border-radius:10px;padding:4px 14px}.names li.new{background:#ffe36e}
+.tv .next{background:#ffd9cc}.tv .next li{font-size:clamp(18px,2vw,34px);font-weight:800;padding:6px 0}.tv .next h2,.tv .mid h2{font-size:clamp(18px,1.9vw,30px)}
+.tv .foot{padding:2.5vh 3vw;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;font-size:clamp(13px,1.2vw,20px)}.tv .track{background:#0a3cae}.tv .track i{background:#fff}
+.hey{position:fixed;inset:0;background:#ffe36e;color:#101c1c;display:grid;place-content:center;text-align:center;z-index:4}.hey b{font-size:clamp(48px,10vw,170px);line-height:1}.hey span{font-size:clamp(28px,4vw,64px);font-weight:600}
+@media(max-width:820px){.board,.tv .mid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.class li{grid-template-columns:minmax(0,1fr) auto}.tv .foot{grid-auto-flow:row}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="app"><p class="phone">Loading…</p></main><div id="err" role="alert"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const DEMO = location.hash.slice(1), BOOT = /*BOOT*/null || { view: DEMO || 'student', me: DEMO ? 'k12' : '', demo: true };
+const $ = id => document.getElementById(id), app = $('app'), view = BOOT.view, staff = view !== 'student';
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const store = staff ? 'lab-staff' : 'lab-me';
+const keep = () => { if (!BOOT.demo) try { localStorage.setItem(store, JSON.stringify(my)) } catch (e) {} };
+let my = {}, v = null, skew = 0, screen = '', busy = false, errT, last = '', shown = null, showT, seen = null, stream = null, face = 'user';
+if (BOOT.demo) my = staff ? { pass: 'demo', ta: 'Sample TA' } : { me: BOOT.me };
+else { try { my = JSON.parse(localStorage.getItem(store)) || {} } catch (e) {} if (BOOT.me) { my.me = BOOT.me; keep() } }
+const now = () => Date.now() + skew;
+const dur = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? h + ':' + String(m).padStart(2, '0') + ' hr' : m + ':' + String(s % 60).padStart(2, '0') };
+const hm = m => m >= 60 ? Math.floor(m / 60) + ' hr ' + m % 60 + ' min' : m + ' min';
+const tick = (t, down) => `<span data-${down ? 'to' : 'from'}="${+t}"></span>`;
+const bar = (a, b) => `<div class="track"><i style="width:${b ? Math.min(100, 100 * a / b) : 0}%"></i></div>`;
+const say = m => { $('err').textContent = m; clearTimeout(errT); errT = setTimeout(() => $('err').textContent = '', 6000) };
+const qr = t => { try { const q = qrcode(0, 'M'); q.addData(t); q.make(); return `<div class="code">${q.createSvgTag({ cellSize: 8, margin: 2, scalable: true })}</div>` } catch (e) { return `<p>${esc(t)}</p>` } };
+
+// Talks to Google Apps Script, or to the practice page
+const waiting = {}; let seq = 0;
+addEventListener('message', e => { const d = e.data; if (!BOOT.demo || !d) return; if (d.labReply && waiting[d.labReply]) { waiting[d.labReply](d.res); delete waiting[d.labReply] } if (d.labChanged) poll() });
+const send = (a, p) => new Promise(ok => {
+  p = { ...p, role: view, pass: my.pass, ta: my.ta, me: my.me };
+  if (!BOOT.demo) return google.script.run.withSuccessHandler(ok).withFailureHandler(() => ok({ error: 'No connection. Please try again.' })).api(a, p);
+  waiting[++seq] = ok; parent.postMessage({ lab: seq, a, p }, '*');
+});
+async function call(a, p) {
+  if (busy) return; busy = true;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  const r = await send(a, p); busy = false;
+  document.querySelectorAll('button').forEach(b => b.disabled = false);
+  if (!r || r.error) { say(r ? r.error : 'Please try again.'); return null }
+  screen = ''; take(r, true); return r;
+}
+async function poll() {
+  if (busy || (staff && !my.pass)) return;
+  const r = await send('view'); if (busy || !r) return;
+  if (r.error) { if (r.auth) { my.pass = ''; last = ''; draw() } else say(r.error); return }
+  take(r);
+}
+function take(r, force) {
+  skew = r.now - Date.now(); v = r; if (screen === 'start' && r.open) screen = '';
+  const k = JSON.stringify({ ...r, now: 0, code: '' });
+  if (view === 'tv') greet();
+  if (force || (k !== last && !screen && !shown)) { last = k; draw() }
+}
+const pages = { student, door, tv, board };
+function draw() {
+  const f = document.activeElement?.id;
+  app.innerHTML = staff && !my.pass ? login() : !v ? '<p class="phone">Loading…</p>' : pages[view]();
+  tock(); if (f) $(f)?.focus({ preventScroll: true });
+}
+function tock() {
+  document.querySelectorAll('[data-from]').forEach(e => e.textContent = dur(now() - e.dataset.from));
+  document.querySelectorAll('[data-to]').forEach(e => e.textContent = dur(e.dataset.to - now()));
+}
+const login = () => `<form class="phone" data-form="login"><h1>Lab staff</h1><label>Your name<input id="ta" required maxlength="40" value="${esc(my.ta)}"></label><label>TA password<input id="pass" type="password" required></label><button class="go huge">Open</button></form>`;
+
+// ---- Results: today and past labs ----
+const weeks = past => past.length ? `<section><h2>My labs</h2>${past.slice(-14).map(h => `<div class="hbar"><span>${esc(h.lab)}</span>${h.here ? bar(h.done, h.total) : '<span class="dim">Absent</span>'}<span>${h.here ? h.done + ' of ' + h.total + ', ' + hm(h.mins) : ''}</span></div>`).join('')}</section>` : '';
+const results = r => `<div class="three"><div><span class="num">${r.done}/${r.total}</span>steps done</div><div><span class="num">${r.mins}</span>minutes in lab</div><div><span class="num">${r.came}/${r.of}</span>labs attended</div></div>`;
+const report = r => { const top = Math.max(1, ...r.steps.map(s => s.mins)); return `${results(r)}<section><h2>Time on each step</h2>${r.steps.map(s => `<div class="hbar"><span>${esc(s.name)}</span>${s.done ? bar(s.mins, top) : '<span class="dim">Not finished</span>'}<span>${s.done ? s.mins + ' min' : ''}</span></div>`).join('')}</section><p>TA time with you: ${r.ta} min</p>${weeks([...r.past, { lab: r.lab, here: 1, done: r.done, total: r.total, mins: r.mins }])}` };
+
+// ---- Student phone ----
+function student() {
+  if (!v.name) return `<div class="phone"><h1>${esc(v.course)} lab</h1><div class="box"><h2>Get your code at the door</h2><p>On the tablet, tap "I'm new". Then scan the code it shows with your phone camera.</p></div></div>`;
+  const first = esc(v.name.split(' ')[0]);
+  if (v.report) return `<div class="phone"><h1>Good work, ${first}</h1>${report(v.report)}${v.open ? '<button id="back" data-a="back">I came back</button>' : ''}</div>`;
+  if (!v.in) return `<div class="phone" style="text-align:center"><div><h1>Hi, ${first}</h1><p>Show this to the tablet at the door.</p></div>${qr(v.code)}<div style="text-align:start">${weeks(v.past)}</div></div>`;
+  if (!v.seat || screen === 'seat') return `<div class="phone"><h1>Where are you sitting?</h1><p>Tap your station number.</p><div class="seats">${Array.from({ length: v.seats }, (_, i) => `<button id="p${i + 1}" data-a="seat" data-seat="${i + 1}">${i + 1}</button>`).join('')}</div></div>`;
+  const n = v.steps.filter(s => s.done).length, all = v.steps.length, r = v.req, cur = v.steps.findIndex(s => !s.done);
+  const help = !r ? `<button class="ask huge" id="help" data-a="help">I need help</button>`
+    : r.ta ? `<div class="box cool"><h2>${esc(r.ta)} is coming to you</h2></div><button id="ok" data-a="ok">I'm OK now</button>`
+    : `<div class="box hot" style="text-align:center"><p>Your place in line</p><p class="place">${r.pos}</p><p>Waiting ${tick(r.asked)}</p></div><button id="ok" data-a="ok">I'm OK now</button>`;
+  return `<div class="phone"><div class="row"><div><h1>${esc(v.lab)}</h1><p class="dim">${esc(v.name)}</p></div><button id="move" data-go="seat">Station ${esc(v.seat)}</button></div>
+<div class="box"><div class="row"><b>${n} of ${all} steps done</b></div>${bar(n, all)}<div class="row"><b>${tick(v.in)} in lab</b><span>${tick(v.end, 1)} left</span></div>${bar(now() - v.start, v.end - v.start)}</div>
+${v.last && !r && n < all ? `<div class="box sun"><b>Need help? Ask now, not in the last 10 minutes.</b></div>` : ''}${help}
+<section><h2>Tap a step when you finish it</h2><div class="steps">${v.steps.map((s, i) => `<button id="s${i}" class="${s.done ? 'on' : ''}" aria-pressed="${s.done}" data-a="step" data-step="${i}"><span class="tick">${s.done ? '✓' : i + 1}</span><span>${esc(s.name)}</span><small>${s.done ? s.mins + ' min' : i === cur ? tick(v.since) : ''}</small></button>`).join('')}</div></section>
+<button id="leave" data-a="leave">Finish and see my results</button></div>`;
+}
+
+// ---- Tablet at the door ----
+function door() {
+  if (shown) {
+    const h = shown.hello || {}, first = esc((h.name || '').split(' ')[0]), r = h.report;
+    return `<div class="door"><h1>${h.left ? 'See you next lab, ' : h.already ? 'You are here, ' : 'Welcome, '}${first}!</h1>
+${shown.code ? `${qr(shown.code)}<p><b>This is your code for every lab.</b> Scan it with your phone camera now, and save the page.</p>` : ''}
+${r ? `<div class="box">${h.left || h.already ? results(r) : `<p><b>Lab ${r.came} for you this semester.</b></p>${h.last ? `<p>Last time: ${h.last.done} of ${h.last.total} steps in ${hm(h.last.mins)}.</p>` : ''}`}</div>` : ''}
+${h.already && !h.left && r ? `<button id="bye" data-a="leave" data-code="${esc(h.id)}">I'm leaving</button>` : ''}<button class="go" id="next" data-go="">Next student</button></div>`;
+  }
+  if (!v.open && !screen) return `<div class="door"><h1>${esc(v.course)}</h1><p>The lab has not started yet.</p><button class="huge" id="new" data-go="new">I'm new. Get my code</button></div>`;
+  if (screen === 'new') return `<div class="door"><h1>Get my code</h1><form data-form="register"><label>Name<input id="name" required maxlength="60" autocomplete="off"></label><label>NetID<input id="netid" required maxlength="60" autocapitalize="none" autocomplete="off"></label><button class="go huge">Make my code</button><button type="button" id="cancel" data-go="">Go back</button></form></div>`;
+  if (screen === 'scan') return `<div class="door"><h1>Show your code</h1>${BOOT.demo ? `<button class="go huge" id="pretend" data-a="scan" data-code="?me=k12">Practice: scan the phone's code</button>` : '<video id="cam" playsinline muted></video><button id="flip">Use the other camera</button>'}
+<form data-form="type"><label>No phone? Type your NetID<input id="typed" autocapitalize="none" autocomplete="off"></label><button>Check in</button><button type="button" id="cancel" data-go="">Go back</button></form></div>`;
+  return `<div class="door"><h1>${esc(v.course)}, ${esc(v.lab)}</h1><button class="go huge" id="scan" data-go="scan">Scan my code</button><button class="huge" id="new" data-go="new">I'm new. Get my code</button><p><b>${v.count}</b> in the room</p></div>`;
+}
+function show(r) { shown = r; clearTimeout(showT); showT = setTimeout(() => { shown = null; draw() }, r.code ? 90000 : 8000); draw() }
+async function camera() {
+  off(); if (!$('cam')) return;
+  try {
+    if (!self.jsQR) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'; s.onload = ok; s.onerror = no; document.head.append(s) });
+    const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: face } });
+    const el = $('cam'); if (!el) return st.getTracks().forEach(t => t.stop());
+    stream = st; el.srcObject = st; await el.play();
+    const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+    const loop = async () => {
+      if (!$('cam') || stream !== st) return off();
+      if (el.videoWidth && !busy) {
+        c.width = Math.min(640, el.videoWidth); c.height = c.width * el.videoHeight / el.videoWidth; x.drawImage(el, 0, 0, c.width, c.height);
+        const hit = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+        if (hit && hit.data) { const r = await call('scan', { code: hit.data }); if (r) { off(); return show(r) } return setTimeout(loop, 2500) }
+      }
+      setTimeout(loop, 150);
+    };
+    loop();
+  } catch (e) { say('The camera did not open. Type your NetID instead.') }
+}
+function off() { stream?.getTracks().forEach(t => t.stop()); stream = null }
+
+// ---- Big TV ----
+function tv() {
+  if (!v.open) return `<div class="tv"><div class="top"><h1>${esc(v.course)}</h1><p>The lab has not started yet.</p></div></div>`;
+  return `<div class="tv"><div class="top row"><h1>${esc(v.course)} ${esc(v.lab)}</h1><h1>${tick(v.end, 1)} left</h1></div>
+<div class="mid"><div><p class="big">${v.here.length}</p><h2>in the room</h2><ul class="names">${v.here.map(p => `<li class="${now() - p.inAt < 120000 ? 'new' : ''}">${esc(p.name)}</li>`).join('')}</ul></div>
+<div class="next"><h2>Next for help</h2><ul>${v.line.slice(0, 6).map((r, i) => `<li>${i + 1}. ${esc(r.name)}${r.seat ? ', station ' + esc(r.seat) : ''}</li>`).join('') || '<li>No one is waiting</li>'}</ul>${v.busy.length ? `<h2 style="margin-top:2vh">With a TA now</h2><p>${v.busy.map(r => esc(r.name)).join(', ')}</p>` : ''}</div></div>
+<div class="foot">${v.steps.map(s => `<div><p>${esc(s.name)}</p>${bar(s.done, v.all)}<p>${s.done} of ${v.all} done</p></div>`).join('')}</div></div>`;
+}
+const queue = []; let heyOn = false;
+function greet() {
+  const ids = (v.here || []).map(p => p.inAt + p.name);
+  if (seen) v.here?.filter(p => !seen.has(p.inAt + p.name)).forEach(p => queue.push(p.name));
+  seen = new Set([...(seen || []), ...ids]); if (!heyOn) hey();
+}
+function hey() {
+  const n = queue.shift(); heyOn = !!n; if (!n) return;
+  const d = document.createElement('div'); d.className = 'hey'; d.innerHTML = `<span>Welcome</span><b>${esc(n)}</b>`; document.body.append(d);
+  setTimeout(() => { d.remove(); hey() }, 3500);
+}
+
+// ---- TA board ----
+function board() {
+  if (!v.open) { screen = 'start'; const l = v.sum; return `<form class="phone" data-form="start"><h1>${esc(v.course)}</h1>${v.labs.length ? '' : '<div class="box sun">Add your labs in the Steps tab of the Google Sheet first.</div>'}
+<label>Lab<select id="lab">${v.labs.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>${v.sections.length > 1 ? `<label>Section<select id="section">${v.sections.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>` : ''}
+<button class="go huge">Start lab</button>${l ? `<div class="box"><h2>Last time: ${esc(l.lab)}</h2><p>${l.here} here, ${l.absent} absent. ${l.finished} finished every step.</p><p>${l.asked} asked for help. Average wait ${l.avg} min, longest ${l.max} min.</p><p>${l.none} students got no TA time.</p>${l.tas.map(t => `<p>${esc(t.name)}: ${t.mins} min with ${t.students} students</p>`).join('')}</div>` : ''}</form>` }
+  const P = Object.fromEntries(v.people.map(p => [p.id, p])), at = p => p.seat ? 'Station ' + esc(p.seat) : 'No station yet';
+  return `<header><div class="row"><div><h1>${esc(v.course)} ${esc(v.lab)}</h1><small>${v.section ? 'Section ' + esc(v.section) : ''}</small></div><button id="end" data-go="end">End lab</button></div></header>
+${screen === 'end' ? `<div class="box sun" style="border-radius:0"><h2>End the lab and save?</h2><div class="row" style="justify-content:start"><button class="go" id="end2" data-a="end">End and save</button><button id="keep" data-go="">Keep going</button></div></div>` : ''}
+<div class="stats"><div><span class="num">${v.people.length}</span>in the room</div><div><span class="num">${v.absent.length}</span>not here</div><div><span class="num">${v.wait.length}</span>waiting</div><div><span class="num">${tick(v.end, 1)}</span>left</div></div>
+<div class="board"><section><div><h2>${v.wait.length || v.busy.length ? 'Need help, in fair order' : 'No one is waiting'}</h2><p class="dim">Students with less TA time today go first. After a long wait, anyone goes to the front.</p></div>
+<ul class="list">${v.busy.map(r => `<li class="card cool"><div><h2>${esc(r.name)}</h2><p>${at(r)}, with ${esc(r.ta)}</p></div><span class="t">${tick(r.at)}</span><button class="go" id="d${r.id}" data-a="done" data-req="${r.id}">Done</button>${v.wait.length ? `<p data-long="${r.at}" style="grid-column:1/-1" ${now() - r.at < v.visit * 60000 ? 'hidden' : ''}><b>Others are waiting. Give one next step, then move on.</b></p>` : ''}</li>`).join('')}
+${v.wait.map(r => `<li class="card hot"><div><h2>${esc(r.name)}</h2><p>${at(r)}. ${r.had ? r.had + ' min of TA time today' : 'No TA time yet'}</p></div><span class="t">${tick(r.asked)}</span><button class="go" id="c${r.id}" data-a="claim" data-req="${r.id}">I'll help</button></li>`).join('')}</ul></section>
+<section class="side"><div><h2>No TA time yet</h2><p class="dim">They did not ask. Least progress first.</p></div><ul>${v.none.slice(0, 6).map(id => P[id]).map(p => `<li class="line"><div><b>${esc(p.name)}</b><br><small>${at(p)}, ${p.done} of ${v.total} steps</small></div><button id="v${p.id}" data-a="visit" data-id="${p.id}">Check on them</button></li>`).join('') || '<li>Every student got some time.</li>'}</ul>
+${v.tas.length ? `<h2>TA time today</h2><ul>${v.tas.map(t => `<li class="line"><span>${esc(t.name)}</span><span>${t.mins} min, ${t.students} students</span></li>`).join('')}</ul>` : ''}
+<h2>Not here</h2><ul>${v.absent.map(p => `<li class="line"><span>${esc(p.name)}</span><button id="h${p.id}" data-a="here" data-id="${p.id}">Mark here</button></li>`).join('') || `<li>${v.rosterSize ? 'Everyone is here.' : 'Add names to the Roster tab.'}</li>`}</ul></section></div>
+<section class="class"><h2>Everyone's progress</h2><ul>${v.people.map(p => `<li><span><b>${esc(p.name)}</b> <small>${at(p)}${p.late ? ', late' : ''}</small></span><div>${bar(p.done, v.total)}</div><small>${p.done} of ${v.total} steps</small><small>TA ${p.ta} min</small></li>`).join('')}</ul></section>`;
+}
+
+app.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (b.id === 'flip') { face = face === 'user' ? 'environment' : 'user'; return camera() }
+  if ('go' in d) { screen = d.go; shown = null; clearTimeout(showT); draw(); if (screen === 'scan') { camera(); if (BOOT.demo) return } else off(); return }
+  if (!d.a) return;
+  const r = await call(d.a, { req: d.req, id: d.id, seat: d.seat, step: d.step, code: d.code });
+  if (view === 'door' && r) show(r);
+  if (view === 'student' && d.a === 'leave') scrollTo(0, 0);
+});
+app.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target.dataset.form, val = id => $(id)?.value.trim();
+  if (f === 'start') call('start', { lab: val('lab'), section: val('section') });
+  if (f === 'login') { my.ta = val('ta'); my.pass = val('pass'); if (await call('view')) keep(); else my.pass = '' }
+  if (f === 'register') { const r = await call('register', { name: val('name'), id: val('netid') }); if (r) show(r) }
+  if (f === 'type' && val('typed')) { const r = await call('scan', { code: val('typed') }); if (r) { off(); show(r) } }
+});
+draw(); poll();
+setInterval(() => { tock(); document.querySelectorAll('[data-long]').forEach(x => x.hidden = now() - x.dataset.long < v.visit * 60000) }, 1000);
+setInterval(() => { if (!document.hidden) poll() }, view === 'student' ? 15000 : 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll() });
+}
+</script></body></html>
