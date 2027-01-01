@@ -6,6 +6,17 @@ Like scanning in at a gym. Students scan at the door, see their name on the big 
 
 **Status: draft for feedback.** It passed browser tests, a simulated camera scan, and a test with simulated Google services. It has not run on a real Google account, a real tablet, or in a real lab yet.
 
+## Start here: checklist for the reviewer
+
+You can do all of this without Jenny. Use sample names only.
+
+1. **Practice page (10 minutes).** Follow "Try it" below. Check in, ask for help, answer as the TA, then finish the lab.
+2. **Real setup (about 30 minutes).** Follow "Set it up on a Google Sheet" with a blank Sheet in your own Google account.
+3. **Real devices.** Open the door link on a tablet and scan a code from a phone. Write down the tablet, the browser, and whether the camera opened.
+4. **Two students at once.** Use two phones. Ask for help on both and check the order on the TA board.
+5. **End the lab.** Check that the Attendance and Help log tabs in the Sheet are correct.
+6. **Report.** Open one GitHub issue for each problem, and answer the questions in "Feedback wanted".
+
 ## The four screens
 
 | Screen | What it does |
