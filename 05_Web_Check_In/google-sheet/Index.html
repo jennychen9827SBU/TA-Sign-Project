@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab check-in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#101c1c,#eef5f4);--dim:light-dark(#4d5c5c,#a7b8b6);--line:light-dark(#d5dddc,#2c3938);--soft:light-dark(#f1f5f4,#182221);
+--blue:light-dark(#0b4fe0,#7fa8ff);--onblue:light-dark(#fff,#0a1430);--hot:light-dark(#ffd9cc,#4a2013);--hotink:light-dark(#9c2a07,#ffb59c);--sun:light-dark(#ffefad,#3d3411);--cool:light-dark(#dce7ff,#1b2a4d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul,ol{margin:0;padding:0}li{list-style:none}h1{font-size:30px;line-height:1.08;font-weight:800}h2{font-size:20px;line-height:1.2;font-weight:800}
+small,.dim{color:var(--dim);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:10px;min-height:44px}
+button{cursor:pointer;border:2px solid var(--line);background:var(--bg);font-weight:600;padding:8px 16px}
+button.go{background:var(--blue);border-color:var(--blue);color:var(--onblue)}button.big{width:100%;min-height:60px;font-size:20px;font-weight:800}
+button:disabled{opacity:.55}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select,textarea{width:100%;border:2px solid var(--line);background:var(--bg);padding:9px 12px}
+label{display:block;font-weight:600}label input,label select,label textarea{margin-top:4px;font-weight:400}
+#err{position:fixed;inset:auto 12px 12px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;z-index:9}#err:empty{display:none}
+.phone{max-width:480px;margin:auto;padding:20px 16px 40px;display:grid;gap:18px}
+.box{padding:16px;border-radius:14px;background:var(--soft);display:grid;gap:12px}.hot{background:var(--hot)}.sun{background:var(--sun)}.cool{background:var(--cool)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>.grow{flex:1 1 0}
+.num{font-size:48px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.time{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.time i{display:block;height:100%;background:var(--blue)}
+.steps button{display:flex;gap:12px;width:100%;text-align:start;align-items:center;border-width:0 0 1px;border-radius:0;padding:12px 2px;font-weight:600;background:none}
+.tick{flex:none;width:28px;height:28px;border:2px solid var(--dim);border-radius:8px;display:grid;place-items:center}.on .tick{background:var(--blue);border-color:var(--blue);color:var(--onblue)}.on b{color:var(--dim);font-weight:400}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pick{display:flex;flex-wrap:wrap;gap:8px}
+header{background:var(--blue);color:var(--onblue);padding:16px clamp(16px,3vw,36px)}header .row{justify-content:space-between}header small{color:inherit}
+header button{background:transparent;border-color:currentColor}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}.stats div{padding:14px clamp(10px,3vw,36px)}.stats .num{font-size:clamp(30px,5vw,48px);display:block}
+.board{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.board>section{padding:22px clamp(16px,3vw,36px);display:grid;gap:14px;align-content:start}
+.board .side{background:var(--soft)}.card{padding:14px 16px;border-radius:14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto}.card p,.card .row{grid-column:1/-1}.card .t{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.class{padding:22px clamp(16px,3vw,36px) 40px}.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px;margin-top:10px}
+.who li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.bar{grid-column:1/-1;display:flex;gap:3px}.bar i{flex:1;height:8px;border-radius:2px;background:var(--line)}.bar i.d{background:var(--blue)}
+.qr{position:fixed;inset:0;background:#fff;color:#101c1c;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;overflow:auto}.qr svg{width:min(56vh,80vw);height:auto}.qr .num{font-size:clamp(48px,10vw,96px);letter-spacing:.08em}.qr button{background:#fff;color:#101c1c;border-color:#101c1c}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="app"><p class="phone">Loading…</p></main><div id="err" role="alert"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const BOOT = /*BOOT*/null || { view: location.hash === '#board' ? 'board' : 'student', code: '', demo: true };
+const $ = id => document.getElementById(id), app = $('app'), isBoard = BOOT.view === 'board';
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const mem = { get: k => { try { return JSON.parse(localStorage.getItem('lab-' + k)) || {} } catch (e) { return {} } }, set: (k, v) => { try { localStorage.setItem('lab-' + k, JSON.stringify(v)) } catch (e) {} } };
+let my = BOOT.demo ? {} : mem.get(BOOT.view), v = null, skew = 0, screen = '', busy = false, errT, last = '', form = { step: 0, tried: [] };
+if (BOOT.demo && isBoard) my = { pass: 'demo', ta: 'Sample TA' };
+const now = () => Date.now() + skew;
+const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? h + ':' + String(m).padStart(2, '0') + ' hr' : m + ':' + String(s % 60).padStart(2, '0') };
+const mins = ms => Math.max(0, Math.round(ms / 60000)) + ' min';
+const tick = (t, down) => `<span data-${down ? 'to' : 'from'}="${+t}"></span>`;
+const say = m => { $('err').textContent = m; clearTimeout(errT); errT = setTimeout(() => $('err').textContent = '', 6000) };
+
+// Talks to Google Apps Script, or to the practice page
+const waiting = {}; let seq = 0;
+addEventListener('message', e => { const d = e.data; if (!BOOT.demo || !d) return; if (d.labReply && waiting[d.labReply]) { waiting[d.labReply](d.res); delete waiting[d.labReply] } if (d.labChanged) poll() });
+const send = (a, p) => new Promise(ok => {
+  if (!BOOT.demo) return google.script.run.withSuccessHandler(ok).withFailureHandler(() => ok({ error: 'No connection. Please try again.' })).api(a, p);
+  waiting[++seq] = ok; parent.postMessage({ lab: seq, a, p }, '*');
+});
+async function call(a, p) {
+  if (busy) return; busy = true;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  const r = await send(a, { ...p, role: BOOT.view, token: my.token, pass: my.pass, ta: my.ta });
+  busy = false; document.querySelectorAll('button').forEach(b => b.disabled = false);
+  if (!r || r.error) { say(r ? r.error : 'Please try again.'); return false }
+  if (r.token) my.token = r.token; if (!BOOT.demo) mem.set(BOOT.view, my);
+  screen = ''; take(r, true); return true;
+}
+async function poll() {
+  if (busy || (isBoard && !my.pass)) return;
+  const r = await send('view', { role: BOOT.view, token: my.token, pass: my.pass });
+  if (busy || !r) return;
+  if (r.error) { if (r.auth) { my.pass = ''; last = ''; draw() } else say(r.error); return }
+  take(r);
+}
+function take(r, force) { skew = r.now - Date.now(); v = r; if (screen === 'start' && r.open) screen = ''; const k = JSON.stringify({ ...r, now: 0, sum: 0 }); if (force || (k !== last && !screen)) { last = k; draw() } }
+function draw() {
+  const f = document.activeElement?.id; app.innerHTML = isBoard ? board() : student(); tock(); if (f) $(f)?.focus({ preventScroll: true });
+}
+function tock() {
+  document.querySelectorAll('[data-from]').forEach(e => e.textContent = mmss(now() - e.dataset.from));
+  document.querySelectorAll('[data-to]').forEach(e => e.textContent = mmss(e.dataset.to - now()));
+  document.querySelectorAll('.time i').forEach(e => e.style.width = Math.min(100, 100 * (now() - v.start) / (v.end - v.start)) + '%');
+}
+
+// ---- Student phone ----
+function checkin() {
+  screen = v && !v.open ? '' : 'form';
+  if (v && !v.open) return `<div class="phone"><h1>${esc(v.course)} lab</h1><div class="box"><h2>The lab is not open right now</h2><p>Keep this page open. It changes by itself when your instructor starts the lab.</p></div></div>`;
+  return `<form class="phone" data-form="checkin"><div><h1>Check in to ${esc(v?.course || 'lab')}</h1><p class="dim">${v?.room ? 'Room ' + esc(v.room) : ''}</p></div>
+<label>Your name<input id="name" required maxlength="60" autocomplete="name" value="${esc(my.name)}"></label>
+<label>NetID<input id="netid" required maxlength="60" autocapitalize="none" autocomplete="username" value="${esc(my.id)}"></label>
+<label>Seat or bench<input id="seat" maxlength="20" placeholder="So the TA can find you" value="${esc(my.seat)}"></label>
+<label>Room code<input id="code" required inputmode="numeric" maxlength="4" value="${esc(BOOT.code || v?.demoCode)}"></label>
+<button class="go big">I'm here</button></form>`;
+}
+function student() {
+  if (!v || !v.me || !v.open) return checkin();
+  const { me, req: r, steps } = v, left = steps.length - me.done.length;
+  if (me.out) return `<div class="phone"><h1>You're checked out</h1><div class="box"><p>You finished ${me.done.length} of ${steps.length} steps. See you next lab.</p><button id="back" data-a="ok-back">I came back</button></div></div>`;
+  if (screen === 'ask') return ask();
+  let help = `<button class="go big" id="need" data-go="ask">I need help</button>`;
+  if (r?.status === 'wait') help = `<div class="box hot"><div class="row"><span class="num">${r.pos}</span><div class="grow"><h2>${r.pos === 1 ? "You're next" : 'Your place in line'}</h2><span>Waiting ${tick(r.since)}</span></div></div><p>Step ${r.step + 1}: ${esc(r.q)}</p><p class="dim">Keep working on another part while you wait.</p><button id="cancel" data-a="cancel">I figured it out</button></div>`;
+  if (r?.status === 'with') help = `<div class="box cool"><h2>${esc(r.ta)} is coming to you</h2><p>Have your circuit and your handout ready.</p></div>`;
+  if (r?.status === 'check') help = `<div class="box cool"><h2>Is it working now?</h2><div class="row"><button class="go grow" id="yes" data-a="fixed">Yes, it works</button><button class="grow" id="no" data-a="notyet">Not yet</button></div><p class="dim">"Not yet" puts you back at the front of the line.</p></div>`;
+  const warn = r ? '' : v.last ? `<div class="box hot"><h2>Last call for help</h2><p>${tick(v.end, 1)} left and ${left} ${left === 1 ? 'step' : 'steps'} to go. If you are stuck, ask now, not in the last 10 minutes.</p></div>`
+    : v.nudge ? `<div class="box sun"><h2>Still on the same step?</h2><p>You have been here for ${mins(now() - me.moved)}. It's fine to ask.</p><button id="fine" data-a="ok">I'm OK, still working</button></div>` : '';
+  return `<div class="phone"><div><h1>${esc(v.lab)}</h1><p class="dim">${esc(me.name)}${me.seat ? ', seat ' + esc(me.seat) : ''}. You're checked in.</p></div>
+<div><div class="time"><i></i></div><small>${tick(v.end, 1)} left in lab</small></div>${warn}${help}
+<section><h2>${left ? 'Tap each step when you finish it' : 'All steps finished. Nice work.'}</h2><div class="steps">${steps.map((s, i) => { const d = me.done.includes(i); return `<button id="s${i}" class="${d ? 'on' : ''}" aria-pressed="${d}" data-a="step" data-step="${i}"><span class="tick">${d ? '✓' : i + 1}</span><b>${esc(s.name)}</b></button>` }).join('')}</div></section>
+<button id="leave" data-${left ? 'go="leave"' : 'a="leave"'}>I'm leaving the lab</button>${screen === 'leave' ? `<div class="box sun"><h2>${left} ${left === 1 ? 'step is' : 'steps are'} not finished</h2><div class="row"><button class="go" id="stay" data-go="">Stay</button><button id="leave2" data-a="leave">Leave anyway</button></div></div>` : ''}</div>`;
+}
+const TRIED = ['Read the handout', 'Checked my wiring', 'Checked power and ground', 'Asked my partner'];
+function ask() {
+  const h = v.steps[form.step]?.hint;
+  return `<form class="phone" data-form="ask"><h1>What do you need help with?</h1>
+<label>Which step?<select id="step">${v.steps.map((s, i) => `<option value="${i}" ${i === form.step ? 'selected' : ''}>${i + 1}. ${esc(s.name)}</option>`).join('')}</select></label>
+<div class="box sun" id="hint" ${h ? '' : 'hidden'}><h2>Try this first</h2><p>${esc(h)}</p><button type="button" id="hintok" data-go="">That fixed it</button></div>
+<label>What is going wrong?<textarea id="q" required maxlength="300" rows="3" placeholder="Example: my meter reads 0 V"></textarea></label>
+<div><b>What did you already try?</b><div class="pick" style="margin-top:6px">${TRIED.map((t, i) => `<button type="button" id="t${i}" data-tried="${t}" aria-pressed="false">${t}</button>`).join('')}</div></div>
+<button class="go big">Get in line</button><button type="button" id="goback" data-go="">Go back</button></form>`;
+}
+
+// ---- TA board ----
+function board() {
+  if (!my.pass) return `<form class="phone" data-form="login"><h1>TA board</h1><label>Your name<input id="ta" required maxlength="40" value="${esc(my.ta)}"></label><label>TA password<input id="pass" type="password" required></label><button class="go big">Open</button></form>`;
+  if (!v) return '<p class="phone">Loading…</p>';
+  if (!v.open) { screen = 'start'; const l = v.last; return `<form class="phone" data-form="start"><h1>Start ${esc(v.course)}</h1>
+${v.labs.length ? '' : '<div class="box sun">Add your lab steps in the Steps tab of the Google Sheet first.</div>'}
+<label>Lab<select id="lab">${v.labs.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>
+${v.sections.length ? `<label>Section<select id="section">${v.sections.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>` : ''}
+${v.rosterSize ? '' : '<div class="box sun">The Roster tab is empty, so absent students cannot be shown.</div>'}
+<button class="go big">Start the lab</button>${l ? `<div class="box"><h2>Last lab: ${esc(l.lab)}</h2><p>${l.here} here, ${l.absent} absent, ${l.finished} finished every step.</p><p>${l.asked} help requests. Average wait ${l.avg} min, longest ${l.max} min. ${l.nohelp} not helped.</p>${l.top ? `<p>Most questions: ${esc(l.top)}</p>` : ''}${l.silent.length ? `<p>Did not finish and never asked: ${esc(l.silent.join(', '))}</p>` : ''}</div>` : ''}</form>` }
+  if (screen === 'qr') return qr();
+  const by = {}; v.wait.forEach(r => (by[r.step] ??= []).push(r));
+  const same = Object.values(by).filter(x => x.length > 1).sort((a, b) => b.length - a.length)[0], P = Object.fromEntries(v.people.map(p => [p.id, p]));
+  const card = (r, b) => `<li class="card ${b ? 'cool' : 'hot'}"><h2>${esc(r.name)}${r.seat ? `, seat ${esc(r.seat)}` : ''}</h2><span class="t">${tick(b ? r.at : r.since)}</span><p><b>Step ${r.step + 1}.</b> ${esc(r.q)}</p>${r.tried ? `<p class="dim">Tried: ${esc(r.tried)}</p>` : ''}${r.again && !b ? '<p><b>Still stuck after help</b></p>' : ''}<div class="row">${b ? `<span class="grow">With ${esc(r.ta)}</span><button id="r${r.id}" data-a="release" data-req="${r.id}">Back to line</button><button class="go" id="d${r.id}" data-a="done" data-req="${r.id}">Done</button>` : `<button class="go" id="c${r.id}" data-a="claim" data-req="${r.id}">I'll help</button>`}</div></li>`;
+  const oldest = v.wait.length ? Math.min(...v.wait.map(r => r.since)) : 0;
+  return `<header><div class="row"><div><h1>${esc(v.course)} ${esc(v.lab)}</h1><small>${v.section ? 'Section ' + esc(v.section) + ', ' : ''}${tick(v.end, 1)} left</small></div><div class="row"><button id="qr" data-go="qr">Show QR code</button><button id="end" data-go="end">End lab</button></div></div></header>
+${screen === 'end' ? `<div class="box sun" style="border-radius:0"><h2>End the lab and save the records?</h2><div class="row"><button class="go" id="end2" data-a="end">End and save</button><button id="keep" data-go="">Keep going</button></div></div>` : ''}
+<div class="stats"><div><span class="num">${v.people.filter(p => !p.out).length}</span>here</div><div><span class="num">${v.absent.length}</span>not here</div><div><span class="num">${v.wait.length}</span>waiting for help</div><div><span class="num">${oldest ? tick(oldest) : '0'}</span>longest wait now</div></div>
+<div class="board"><section><h2>${v.wait.length ? 'Help these students, in this order' : 'No one is waiting'}</h2>
+${same ? `<div class="box sun"><p><b>${same.length} students are stuck on step ${same[0].step + 1}.</b> ${esc(v.steps[same[0].step])}</p><button id="group" data-a="claim" data-reqs="${same.map(r => r.id)}">Help them together</button></div>` : ''}
+<ul style="display:grid;gap:12px">${v.busy.map(r => card(r, 1)).join('')}${v.wait.map(r => card(r)).join('')}</ul></section>
+<section class="side"><h2>Quiet, but may be stuck</h2><p class="dim">No step finished for a while, and they have not asked.</p><ul style="display:grid;gap:10px">${v.stuck.map(id => P[id]).map(p => `<li class="card sun"><b>${esc(p.name)}${p.seat ? ', seat ' + esc(p.seat) : ''}</b><span>${mins(now() - p.moved)}</span><div class="row"><span class="grow dim">${p.done.length} of ${v.steps.length} steps</span><button id="v${p.id}" data-a="visit" data-id="${p.id}">Check on them</button></div></li>`).join('') || '<li>Everyone is moving along.</li>'}</ul>
+<h2 style="margin-top:12px">Not here</h2><ul>${v.absent.map(p => `<li class="row" style="padding:4px 0"><span class="grow">${esc(p.name)}</span><button id="h${p.id}" data-a="here" data-id="${p.id}">Mark here</button></li>`).join('') || `<li>${v.rosterSize ? 'Everyone is here.' : 'Add names to the Roster tab to see who is missing.'}</li>`}</ul></section></div>
+<section class="class"><h2>Everyone's progress</h2><ul class="who">${v.people.map(p => `<li><b>${esc(p.name)}</b><small>${p.out ? 'Left' : p.st === 'wait' ? 'Waiting' : p.st === 'with' ? 'With TA' : p.late ? 'Late' : p.seat ? 'Seat ' + esc(p.seat) : ''}${p.guest ? ' (not on roster)' : ''}</small><span class="bar" role="img" aria-label="${p.done.length} of ${v.steps.length} steps done">${v.steps.map((s, i) => `<i class="${p.done.includes(i) ? 'd' : ''}"></i>`).join('')}</span>${p.asks || p.done.length ? '' : `<button id="n${p.id}" data-a="nothere" data-id="${p.id}" style="grid-column:1/-1;justify-self:start">Undo check-in</button>`}</li>`).join('') || '<li>No one has checked in yet. Show the QR code.</li>'}</ul></section>`;
+}
+function qr() {
+  let svg = ''; const url = v.link + (v.link.includes('?') ? '&' : '?') + 'code=' + v.code;
+  try { const q = qrcode(0, 'M'); q.addData(url); q.make(); svg = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }) } catch (e) { svg = `<p>${esc(url)}</p>` }
+  return `<div class="qr"><h1>Scan to check in</h1>${svg}<div><p>Room code</p><p class="num">${esc(v.code)}</p></div>${BOOT.demo ? '<p>Practice QR code. Yours works after set-up.</p>' : ''}<button id="closeqr" data-go="">Close</button></div>`;
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.tried) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); return }
+  if ('go' in d) { e.preventDefault(); screen = d.go; if (d.go === 'ask') { const n = v.steps.findIndex((s, i) => !v.me.done.includes(i)); form.step = n < 0 ? 0 : n } draw(); if (d.go === 'ask') scrollTo(0, 0); return }
+  if (d.a === 'ok-back') return call('checkin', { code: my.code, id: my.id, name: my.name, seat: my.seat });
+  if (d.a) call(d.a, { step: d.step, req: d.req, reqs: d.reqs?.split(','), id: d.id });
+});
+app.addEventListener('change', e => { if (e.target.id === 'step') { form.step = +e.target.value; const h = v.steps[form.step].hint; $('hint').hidden = !h; $('hint').querySelector('p').textContent = h } });
+app.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target.dataset.form, val = id => $(id)?.value.trim();
+  if (f === 'checkin') { Object.assign(my, { name: val('name'), id: val('netid'), seat: val('seat'), code: val('code') }); call('checkin', { name: my.name, id: my.id, seat: my.seat, code: my.code }) }
+  if (f === 'ask') call('ask', { step: form.step, q: val('q'), tried: [...document.querySelectorAll('[data-tried][aria-pressed=true]')].map(b => b.dataset.tried).join(', ') });
+  if (f === 'start') call('start', { lab: val('lab'), section: val('section') });
+  if (f === 'login') { my.ta = val('ta'); my.pass = val('pass'); if (!await call('view', {})) my.pass = '' }
+});
+if (isBoard && !my.pass) draw();
+poll(); setInterval(tock, 1000); setInterval(() => { if (!document.hidden) poll() }, isBoard ? 5000 : 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll() });
+}
+</script></body></html>
