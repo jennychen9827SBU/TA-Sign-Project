@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab check-in and help line</title>
-<meta name="claude:search" content="Practice version and set-up steps for a lab check-in and help queue. A student phone and a TA board run side by side with sample students: check in, tick off steps, get in line for help, see wait times and absences. Copy buttons give the code for a Google Sheet web app with a QR code. Also known as an office hours queue or attendance app.">
+<title>Simple lab check-in</title>
+<meta name="claude:search" content="Practice version and set-up steps for a simple lab check-in. A student phone and a TA board run side by side with sample students: one tap to check in, one tap to ask for help, and a list of who is here, missing and waiting. Copy buttons give the code for a Google Sheet web app with a QR code. Also known as an attendance app or help queue.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#101c1c,#eef5f4);--dim:light-dark(#4d5c5c,#a7b8b6);--line:light-dark(#c9d3d2,#2c3938);--soft:light-dark(#e9efee,#182221);--blue:light-dark(#0b4fe0,#7fa8ff);--onblue:light-dark(#fff,#0a1430)}
@@ -18,7 +18,7 @@ iframe{width:100%;height:100%;border:0;background:var(--bg);display:block}.ph{bo
 #setup{padding:24px max(16px,3vw) 48px;max-width:960px}ol{list-style:none;margin:0;padding:0;counter-reset:n}ol li{counter-increment:n;padding:18px 0 18px 56px;position:relative;border-bottom:1px solid var(--line)}ol li::before{content:counter(n);position:absolute;left:0;top:16px;width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--onblue);display:grid;place-items:center;font-weight:800}
 pre{overflow:auto;max-height:220px;background:var(--soft);padding:12px;border-radius:10px;font-size:13px}#setup h3{margin:28px 0 6px;font-size:20px}
 </style></head><body>
-<div class="top"><div><h1>Lab check-in and help line</h1><p class="dim" style="margin:6px 0 0">Practice copy. Student names, lab steps and times are samples. Nothing here is saved.</p></div>
+<div class="top"><div><h1>Simple lab check-in</h1><p class="dim" style="margin:6px 0 0">Practice copy. Student names and times are samples. Nothing here is saved.</p></div>
 <div class="row"><button id="tabtry" aria-pressed="true">Try it</button><button id="tabset" aria-pressed="false">Set it up</button></div></div>
 <section id="try"><div class="row" id="which"><button id="b-board" aria-pressed="true">TA board</button><button id="b-phone" aria-pressed="false">Student phone</button></div>
 <div class="pair" id="pair" data-show="board"><div class="ph"><iframe id="phone" title="Student phone"></iframe></div><div class="pc"><iframe id="board" title="TA board"></iframe></div></div></section>
@@ -29,7 +29,7 @@ pre{overflow:auto;max-height:220px;background:var(--soft);padding:12px;border-ra
 <li><h2>Paste the second code</h2><p>Click <b>+</b> next to Files, choose <b>HTML</b>, and name it exactly <b>Index</b>. Delete what is there, paste this, and save.</p><button class="go" id="copy2">Copy Index</button><details><summary>Show the code</summary><pre id="code2"></pre></details></li>
 <li><h2>Run setup</h2><p>Open Code.gs again. Choose <b>setup</b> in the menu at the top and click <b>Run</b>. Google asks for permission the first time. Your Sheet now has all its tabs.</p></li>
 <li><h2>Turn it on</h2><p>Click <b>Deploy</b>, <b>New deployment</b>, and pick <b>Web app</b>. Set "Execute as" to <b>Me</b>. Set "Who has access" to <b>Anyone</b>, or to your university if that is the only choice. Click Deploy.</p></li>
-<li><h2>Fill in two tabs</h2><p><b>Roster:</b> name, NetID, section. <b>Steps:</b> the lab name, each step, and one hint for each step. The Steps tab starts with samples. Replace them with your real lab.</p></li>
+<li><h2>Add your students</h2><p>In the <b>Roster</b> tab, paste each name, NetID and section.</p></li>
 <li><h2>Open the TA board</h2><p>Reload the Sheet. Use the new menu <b>Lab check-in</b>, then <b>Show my links</b>. It gives the TA link and the TA password.</p></li>
 </ol>
 <h3>Before the first real lab</h3>
@@ -44,16 +44,11 @@ pre{overflow:auto;max-height:220px;background:var(--soft);padding:12px;border-ra
 const $ = id => document.getElementById(id), t0 = Date.now(), M = 60000;
 // Sample class for practice
 const names = ['Amira Sample','Ben Sample','Carla Sample','Dev Sample','Elena Sample','Felix Sample','Grace Sample','Hugo Sample','Iris Sample','Jonah Sample','Kira Sample','Liam Sample','Maya Sample','Noah Sample'];
-const steps = [['Read the handout and draw the circuit','Label every part and every node before you build.'],['Build the circuit on the breadboard','Compare one wire at a time with your drawing.'],['Check wiring, then turn on power','Is the ground of the power supply connected to your circuit?'],['Take the measurements','Is the meter on the right setting, with the leads in the right holes?'],['Compare with your calculation and save your work','Check units first: mA or A, kilohm or ohm?']].map(x => ({ name: x[0], hint: x[1] }));
-const cfg = { course: 'ESE 123', room: '281', ta: 'demo', minutes: 180, late: 15, flag: 30, last: 45, labs: [{ name: 'Lab 1', steps }], link: 'https://script.google.com/your-link', roster: names.map((n, i) => ({ name: n, id: 's' + i, section: '01' })) };
-let s = newLab(cfg, { lab: 'Lab 1', section: '01' }, t0 - 85 * M, Math.random);
-const ago = m => t0 - m * M, add = (i, inAgo, done, moved) => { const p = addPerson(s, cfg, 's' + i, names[i], 'A' + (i + 1), ago(inAgo), Math.random); p.done = [...Array(done).keys()]; p.moved = ago(moved) };
-[[0,84,3,12],[1,83,2,20],[2,83,2,18],[3,82,1,47],[4,82,4,6],[5,81,2,25],[6,80,3,9],[7,62,1,34],[8,80,2,11],[9,79,3,15],[10,79,4,3]].forEach(a => add(...a));
-const P = i => s.people['s' + i];
-newHelp(s, P(1), 2, 'The power supply light turns red when I connect it', 'Checked my wiring', ago(11));
-newHelp(s, P(5), 2, 'No voltage on the breadboard', 'Read the handout', ago(7));
-newHelp(s, P(0), 3, 'My meter reads 0 V everywhere', '', ago(3));
-take(newHelp(s, P(8), 2, 'Not sure which pin is positive', '', ago(9)), 'Sample TA', ago(2));
+const cfg = { course: 'ESE 123', room: '281', ta: 'demo', minutes: 180, late: 15, last: 45, link: 'https://script.google.com/your-link', roster: names.map((n, i) => ({ name: n, id: 's' + i, section: '01' })) };
+let s = newLab(cfg, { section: '01' }, t0 - 85 * M, Math.random);
+names.slice(0, 11).forEach((n, i) => addPerson(s, cfg, 's' + i, n, 'A' + (i + 1), t0 - (i === 7 ? 62 : 84) * M, Math.random));
+[[1, 11], [5, 7], [0, 3]].forEach(([i, m]) => newHelp(s, 's' + i, t0 - m * M));
+taDo(s, cfg, 'claim', { req: newHelp(s, 's8', t0 - 9 * M).id, ta: 'Sample TA' }, t0 - 2 * M, Math.random);
 addEventListener('message', e => {
   const d = e.data; if (!d || !d.lab) return;
   const now = Date.now(), p = d.p || {}, isB = p.role === 'board'; let res;
