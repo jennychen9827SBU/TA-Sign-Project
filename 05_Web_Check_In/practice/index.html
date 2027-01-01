@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simple lab check-in</title>
-<meta name="claude:search" content="Practice version and set-up steps for a simple lab check-in. A student phone and a TA board run side by side with sample students: one tap to check in, one tap to ask for help, and a list of who is here, missing and waiting. Copy buttons give the code for a Google Sheet web app with a QR code. Also known as an attendance app or help queue.">
+<title>Lab door check-in</title>
+<meta name="claude:search" content="Practice version and set-up steps for a lab door check-in, like a gym scan-in. Four screens work together with sample students: a student phone, a tablet at the door, a big TV with names and a room count, and a TA board with a fair help line. Students see time used and progress for each lab. Also known as an attendance kiosk or help queue.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1414);--ink:light-dark(#101c1c,#eef5f4);--dim:light-dark(#4d5c5c,#a7b8b6);--line:light-dark(#c9d3d2,#2c3938);--soft:light-dark(#e9efee,#182221);--blue:light-dark(#0b4fe0,#7fa8ff);--onblue:light-dark(#fff,#0a1430)}
@@ -12,30 +12,31 @@ h1{font-size:34px;line-height:1.05;margin:0;font-weight:800}h2{font-size:24px;li
 button{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer}button[aria-pressed=true],button.go{background:var(--blue);border-color:var(--blue);color:var(--onblue)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px}[hidden]{display:none!important}
 #try{background:var(--soft);padding:16px max(16px,3vw) 24px}#which{margin-bottom:12px}
-.pair{display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;height:max(640px,calc(100vh - 150px))}
-iframe{width:100%;height:100%;border:0;background:var(--bg);display:block}.ph{border:10px solid #101c1c;border-radius:34px;overflow:hidden}.pc{border:1px solid var(--line);border-radius:10px;overflow:hidden}
-@media(min-width:1080px){#which{display:none}}@media(max-width:1079px){.pair{grid-template-columns:minmax(0,1fr)}.ph{max-width:410px;width:100%;margin:auto;height:100%}.pair[data-show=phone] .pc,.pair[data-show=board] .ph{display:none}}
+.pair{display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;height:max(640px,calc(100vh - 210px))}
+iframe{width:100%;height:100%;border:0;background:var(--bg);display:block}.ph{border:10px solid #101c1c;border-radius:34px;overflow:hidden}.pair:not([data-show=door]) #door,.pair:not([data-show=tv]) #tv,.pair:not([data-show=board]) #board{display:none}.pair[data-show=phone] #door{display:block}.pc{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media(min-width:1080px){#b-phone{display:none}}@media(max-width:1079px){.pair{grid-template-columns:minmax(0,1fr)}.ph{max-width:410px;width:100%;margin:auto;height:100%}.pair[data-show=phone] .pc,.pair:not([data-show=phone]) .ph{display:none}}
 #setup{padding:24px max(16px,3vw) 48px;max-width:960px}ol{list-style:none;margin:0;padding:0;counter-reset:n}ol li{counter-increment:n;padding:18px 0 18px 56px;position:relative;border-bottom:1px solid var(--line)}ol li::before{content:counter(n);position:absolute;left:0;top:16px;width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--onblue);display:grid;place-items:center;font-weight:800}
 pre{overflow:auto;max-height:220px;background:var(--soft);padding:12px;border-radius:10px;font-size:13px}#setup h3{margin:28px 0 6px;font-size:20px}
 </style></head><body>
-<div class="top"><div><h1>Simple lab check-in</h1><p class="dim" style="margin:6px 0 0">Practice copy. Student names and times are samples. Nothing here is saved.</p></div>
+<div class="top"><div><h1>Lab door check-in</h1><p class="dim" style="margin:6px 0 0">Practice copy. Student names and times are samples. Nothing here is saved.</p></div>
 <div class="row"><button id="tabtry" aria-pressed="true">Try it</button><button id="tabset" aria-pressed="false">Set it up</button></div></div>
-<section id="try"><div class="row" id="which"><button id="b-board" aria-pressed="true">TA board</button><button id="b-phone" aria-pressed="false">Student phone</button></div>
-<div class="pair" id="pair" data-show="board"><div class="ph"><iframe id="phone" title="Student phone"></iframe></div><div class="pc"><iframe id="board" title="TA board"></iframe></div></div></section>
-<section id="setup" hidden><h2>Put it on your own Google Sheet</h2><p>You do this once. After that, each lab is two taps: start the lab, then show the QR code.</p>
+<section id="try"><div class="row" id="which"><button id="b-phone">Student phone</button><button id="b-door">Door tablet</button><button id="b-tv">Big TV</button><button id="b-board">TA board</button></div>
+<p class="dim" id="tip">Try this: on the door tablet, tap "Scan my code". Then look at the big TV and the phone.</p><div class="pair" id="pair" data-show="door"><div class="ph"><iframe id="phone" title="Student phone"></iframe></div><div class="pc"><iframe id="door" title="Door tablet"></iframe><iframe id="tv" title="Big TV"></iframe><iframe id="board" title="TA board"></iframe></div></div></section>
+<section id="setup" hidden><h2>Put it on your own Google Sheet</h2><p>You do this once. After that, each lab is one tap on the TA board: Start lab.</p>
 <ol>
 <li><h2>Make the Sheet</h2><p>Use your Stony Brook Google account. Make a blank Google Sheet and name it "Lab check-in". Open <b>Extensions</b>, then <b>Apps Script</b>.</p></li>
 <li><h2>Paste the first code</h2><p>In the file <b>Code.gs</b>, delete what is there and paste this.</p><button class="go" id="copy1">Copy Code.gs</button><details><summary>Show the code</summary><pre id="code1"></pre></details></li>
 <li><h2>Paste the second code</h2><p>Click <b>+</b> next to Files, choose <b>HTML</b>, and name it exactly <b>Index</b>. Delete what is there, paste this, and save.</p><button class="go" id="copy2">Copy Index</button><details><summary>Show the code</summary><pre id="code2"></pre></details></li>
 <li><h2>Run setup</h2><p>Open Code.gs again. Choose <b>setup</b> in the menu at the top and click <b>Run</b>. Google asks for permission the first time. Your Sheet now has all its tabs.</p></li>
 <li><h2>Turn it on</h2><p>Click <b>Deploy</b>, <b>New deployment</b>, and pick <b>Web app</b>. Set "Execute as" to <b>Me</b>. Set "Who has access" to <b>Anyone</b>, or to your university if that is the only choice. Click Deploy.</p></li>
-<li><h2>Add your students</h2><p>In the <b>Roster</b> tab, paste each name, NetID and section.</p></li>
-<li><h2>Open the TA board</h2><p>Reload the Sheet. Use the new menu <b>Lab check-in</b>, then <b>Show my links</b>. It gives the TA link and the TA password.</p></li>
+<li><h2>Add students and steps</h2><p><b>Roster:</b> paste name, NetID and section. Leave the personal code empty. <b>Steps:</b> for each lab, list a few steps. Replace the samples with your real lab.</p></li>
+<li><h2>Open the three screens</h2><p>Reload the Sheet. Use the new menu <b>Lab check-in</b>, then <b>Show my links</b>. Open one link on the door tablet, one on the TV computer, and one on each TA's laptop or phone. Each asks for the TA password once.</p></li>
 </ol>
 <h3>Before the first real lab</h3>
-<p>Test with two phones. If a phone shows a Google error, the student is probably signed in to more than one Google account. A private browser window fixes it.</p>
+<p>Test the tablet camera first. If it doesn't open, students can type their NetID. Then test with two phones. If a phone shows a Google error, the student is probably signed in to more than one Google account. A private browser window fixes it.</p>
 <p>The Sheet holds student names and attendance, so share it only with your TAs, and ask DoIT or your department if they have rules for this.</p>
-<p>A student could type a friend's NetID or send the room code to someone outside. The code changes each lab, but it is not proof. Compare the "here" number with the people in the room.</p>
+<p>The big TV shows first names, last initials and the help line, because everyone can see it. It never shows one student's progress. Tell students before you use it, and use <b>Mark here</b> for anyone who does not want to scan.</p>
+<p>A student could bring a friend's code to the door. Compare the count on the TV with the people in the room.</p>
 <p>If you change the code later, use <b>Deploy</b>, <b>Manage deployments</b>, edit, <b>New version</b>. The link stays the same.</p>
 </section>
 <script src="code.js"></script>
@@ -44,30 +45,40 @@ pre{overflow:auto;max-height:220px;background:var(--soft);padding:12px;border-ra
 const $ = id => document.getElementById(id), t0 = Date.now(), M = 60000;
 // Sample class for practice
 const names = ['Amira Sample','Ben Sample','Carla Sample','Dev Sample','Elena Sample','Felix Sample','Grace Sample','Hugo Sample','Iris Sample','Jonah Sample','Kira Sample','Liam Sample','Maya Sample','Noah Sample'];
-const cfg = { course: 'ESE 123', room: '281', ta: 'demo', minutes: 180, late: 15, last: 45, link: 'https://script.google.com/your-link', roster: names.map((n, i) => ({ name: n, id: 's' + i, section: '01' })) };
-let s = newLab(cfg, { section: '01' }, t0 - 85 * M, Math.random);
-names.slice(0, 11).forEach((n, i) => addPerson(s, cfg, 's' + i, n, 'A' + (i + 1), t0 - (i === 7 ? 62 : 84) * M, Math.random));
-[[1, 11], [5, 7], [0, 3]].forEach(([i, m]) => newHelp(s, 's' + i, t0 - m * M));
-taDo(s, cfg, 'claim', { req: newHelp(s, 's8', t0 - 9 * M).id, ta: 'Sample TA' }, t0 - 2 * M, Math.random);
+const cfg = { course: 'ESE 123', room: '281', ta: 'demo', minutes: 180, late: 15, seats: 16, maxWait: 15, visit: 5, last: 45, link: 'https://script.google.com/your-link',
+  labs: [{ name: 'Lab 4', steps: ['Draw the circuit', 'Build the circuit', 'Check wiring, then power on', 'Take measurements', 'Compare and save your work'] }], roster: names.map((n, i) => ({ name: n, id: 's' + i, section: '01', key: 'k' + i })) };
+let s = newLab(cfg, { lab: 'Lab 4', section: '01' }, t0 - 85 * M);
+const hist = id => cfg.roster.findIndex(r => r.id === id) > 13 ? [] : [[1, 5, 152], [2, 3, 176], [3, 5, 131]].map(([n, done, mins]) => ({ start: n, lab: 'Lab ' + n, here: true, done, total: 5, mins }));
+const ago = m => t0 - m * M;
+// student, station, minutes ago each step was finished
+[[0, 1, [60, 40, 12]], [1, 2, [58, 20]], [2, 3, [61, 18]], [3, 4, [47]], [4, 5, [66, 50, 30, 6]], [5, 6, [57, 25]], [6, 7, [63, 35, 9]], [7, 8, [34]], [8, 9, [55, 11]], [9, 10, [62, 38, 15]], [10, 11, [70, 52, 28, 3]]].forEach(([i, seat, d]) => {
+  arrive(s, cfg, cfg.roster[i], ago(i === 7 ? 62 : 84)); const p = s.people['s' + i]; p.seat = String(seat); d.forEach((m, k) => p.done[k] = ago(m)); });
+[[4, 52, 50, 44], [0, 41, 38, 27], [4, 33, 31, 22], [9, 20, 17, 12], [8, 6, 2, 0], [0, 8, 0, 0], [1, 5, 0, 0], [5, 3, 0, 0]].forEach(([i, a, b, c]) => s.help.push({ id: 'H' + (++s.n), who: 's' + i, asked: ago(a), at: b ? ago(b) : 0, ta: b ? 'Sample TA' : '', closed: c ? ago(c) : 0 }));
+const frames = ['phone', 'door', 'tv', 'board'];
 addEventListener('message', e => {
   const d = e.data; if (!d || !d.lab) return;
-  const now = Date.now(), p = d.p || {}, isB = p.role === 'board'; let res;
+  const now = Date.now(), p = d.p || {}, extra = {}; let res;
+  const look = () => p.role === 'board' ? boardView(s, cfg, now) : p.role === 'tv' ? tvView(s, cfg, now) : p.role === 'door' ? doorView(s, cfg, now) : studentView(s, cfg, p.me, now, hist);
   try {
-    if (d.a === 'start' && isB) s = newLab(cfg, p, now, Math.random);
-    else if (d.a === 'end' && isB) endLab(s, now);
-    else if (d.a !== 'view') (isB ? taDo : studentDo)(s, cfg, d.a, p, now, Math.random);
-    res = isB ? boardView(s, cfg, now) : studentView(s, cfg, p.token, now);
-    if (!isB && s.open) res.demoCode = s.code;
+    if (d.a !== 'view') {
+      if (p.role === 'door') {
+        const r = d.a === 'register' ? register(cfg, p, Math.random) : byCode(cfg, p.code); if (d.a === 'register') extra.code = cfg.link + '?me=' + r.key;
+        if (s.open) { if (d.a === 'leave') leave(s, s.people[r.id], now); extra.hello = hello(s, cfg, r, d.a === 'leave' ? true : arrive(s, cfg, r, now), now, hist); extra.hello.left = d.a === 'leave' }
+        else if (d.a === 'register') extra.hello = { name: r.name }; else fail('The lab is not open yet. Please wait for your instructor.');
+      } else if (p.role === 'board') { if (d.a === 'start') s = newLab(cfg, p, now); else if (d.a === 'end') endLab(s, now); else taDo(s, cfg, d.a, p, now) }
+      else studentDo(s, cfg, d.a, p, now);
+    }
+    res = Object.assign(look(), extra);
   } catch (x) { res = { error: x.message } }
   e.source.postMessage({ labReply: d.lab, res: JSON.parse(JSON.stringify(res)) }, '*');
-  if (d.a !== 'view' && !res.error) for (const f of [$('phone'), $('board')]) if (f.contentWindow !== e.source) f.contentWindow.postMessage({ labChanged: 1 }, '*');
+  if (d.a !== 'view' && !res.error) for (const f of frames) if ($(f).contentWindow !== e.source) $(f).contentWindow.postMessage({ labChanged: 1 }, '*');
 });
-$('phone').src = 'app.html#student'; $('board').src = 'app.html#board';
+frames.forEach(f => $(f).src = 'app.html#' + (f === 'phone' ? 'student' : f));
 const press = (a, b) => { a.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-pressed', 'false') };
 $('tabtry').onclick = () => { press($('tabtry'), $('tabset')); $('try').hidden = false; $('setup').hidden = true };
 $('tabset').onclick = () => { press($('tabset'), $('tabtry')); $('try').hidden = true; $('setup').hidden = false };
-$('b-board').onclick = () => { press($('b-board'), $('b-phone')); $('pair').dataset.show = 'board' };
-$('b-phone').onclick = () => { press($('b-phone'), $('b-board')); $('pair').dataset.show = 'phone' };
+const pick = n => { $('pair').dataset.show = n; frames.forEach(f => $('b-' + f).setAttribute('aria-pressed', String(f === n))) };
+frames.forEach(f => $('b-' + f).onclick = () => pick(f)); pick('door');
 [['code.txt', 1], ['app.txt', 2]].forEach(async ([f, n]) => {
   const b = $('copy' + n), label = b.textContent;
   try { const r = await fetch(f); if (!r.ok) throw 0; $('code' + n).textContent = await r.text() } catch (e) { b.disabled = true; b.textContent = 'Could not load. Reload, or use the google-sheet folder.'; return }
